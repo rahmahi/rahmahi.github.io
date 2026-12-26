@@ -8,248 +8,255 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="mahbub_new.jpeg">
 <script>
-  document.documentElement.classList.add('js');
-  try {
-    var savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
-  } catch (e) {}
+document.documentElement.classList.add('js');
+try {
+var savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+} catch (e) {}
 </script>
 <style>
-  :root {
-    --bg: #ffffff;
-    --panel: #f6f6f3;
-    --text: #1f1f1f;
-    --muted: #5c5c5c;
-    --link: #1a5296;
-    --accent: #c4561f;
-    --rule: #dddddd;
-    color-scheme: light;
-  }
-  :root[data-theme="dark"] {
-    --bg: #161616;
-    --panel: #1e1e1e;
-    --text: #e3e3e3;
-    --muted: #a3a3a3;
-    --link: #8db6ec;
-    --accent: #ec9665;
-    --rule: #3a3a3a;
-    color-scheme: dark;
-  }
+:root {
+--bg: #ffffff;
+--panel: #f6f6f3;
+--text: #1f1f1f;
+--muted: #5c5c5c;
+--link: #1a5296;
+--accent: #c4561f;
+--rule: #dddddd;
+color-scheme: light;
+}
+:root[data-theme="dark"] {
+--bg: #161616;
+--panel: #1e1e1e;
+--text: #e3e3e3;
+--muted: #a3a3a3;
+--link: #8db6ec;
+--accent: #ec9665;
+--rule: #3a3a3a;
+color-scheme: dark;
+}
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-    -webkit-text-size-adjust: 100%;
-  }
-  main { max-width: 68rem; margin: 0 auto; padding: 3.5rem 2.5rem 4rem; }
+body {
+margin: 0;
+background: var(--bg);
+color: var(--text);
+font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+-webkit-text-size-adjust: 100%;
+}
+main { max-width: 68rem; margin: 0 auto; padding: 3.5rem 2.5rem 4rem; }
 
-  a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
-  /* Light/dark switch */
-  .theme {
-    position: fixed; top: 1rem; right: 1rem; z-index: 10;
-    width: 2.5rem; height: 2.5rem; padding: 0; display: grid; place-items: center;
-    color: var(--muted); background: var(--bg); border: 1px solid var(--rule); border-radius: 50%; cursor: pointer;
-  }
-  .theme:hover { color: var(--text); border-color: var(--muted); }
-  .theme:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-  .theme svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .theme .sun { display: none; }
-  :root[data-theme="dark"] .theme .sun { display: block; }
-  :root[data-theme="dark"] .theme .moon { display: none; }
-  html:not(.js) .theme { display: none; }
+/* Light/dark switch */
+.theme {
+position: fixed; top: 1rem; right: 1rem; z-index: 10;
+width: 2.5rem; height: 2.5rem; padding: 0; display: grid; place-items: center;
+color: var(--muted); background: var(--bg); border: 1px solid var(--rule); border-radius: 50%; cursor: pointer;
+}
+.theme:hover { color: var(--text); border-color: var(--muted); }
+.theme:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme .sun { display: none; }
+:root[data-theme="dark"] .theme .sun { display: block; }
+:root[data-theme="dark"] .theme .moon { display: none; }
+html:not(.js) .theme { display: none; }
 
-  /* Top: identity on the left, bio on the right */
-  .top { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 3.5rem; align-items: start; }
-  .id img { display: block; width: 190px; height: 190px; object-fit: cover; margin-bottom: 1.1rem; }
-  h1 { font-size: 1.6rem; font-weight: normal; line-height: 1.2; margin: 0 0 .5rem; }
-  .id p { margin: 0; }
-  .id .links { margin-top: .7rem; }
-  .id .links a { white-space: nowrap; }
-  .bio p { margin: 0 0 1rem; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-  .bio p:last-child { margin-bottom: 0; }
+/* Top: identity on the left, bio on the right */
+.top { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+.id img { display: block; width: 190px; height: 190px; object-fit: cover; margin-bottom: 1.1rem; }
+h1 { font-size: 1.6rem; font-weight: normal; line-height: 1.2; margin: 0 0 .5rem; }
+.id p { margin: 0; }
+.id .links { margin-top: .7rem; }
+.id .links a { white-space: nowrap; }
+.bio p { margin: 0 0 1rem; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.bio p:last-child { margin-bottom: 0; }
 
-  h2 {
-    font-size: 1.05rem; font-weight: 600; letter-spacing: .02em; margin: 2.75rem 0 1rem; padding-bottom: .3rem;
-    border-bottom: 1px solid var(--rule);
-  }
-  h3 { font-size: .94rem; font-weight: normal; font-style: italic; color: var(--muted); margin: 1.4rem 0 .6rem; }
+h2 {
+font-size: 1.05rem; font-weight: 600; letter-spacing: .02em; margin: 2.75rem 0 1rem; padding-bottom: .3rem;
+border-bottom: 1px solid var(--rule);
+}
+h3 { font-size: .94rem; font-weight: normal; font-style: italic; color: var(--muted); margin: 1.4rem 0 .6rem; }
 
-  ol, ul { padding-left: 1.4rem; margin: 0; }
-  li { margin-bottom: .7rem; }
-  .sub { display: block; color: var(--muted); }
+ol, ul { padding-left: 1.4rem; margin: 0; }
+li { margin-bottom: .7rem; }
+.sub { display: block; color: var(--muted); }
 
-  /* Research figures */
-  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 1.5rem; }
-  .figs figure { margin: 0; }
-  .figs .span2 { grid-column: span 2; }
-  .figs canvas { display: block; width: 100%; aspect-ratio: 320 / 210; background: var(--panel); border-radius: 4px; }
-  .figs #fig-qc { aspect-ratio: 860 / 270; }
-  figcaption { margin-top: .5rem; font-size: .8rem; line-height: 1.45; color: var(--muted); }
-  figcaption b { color: var(--text); }
-  html:not(.js) #research { display: none; }
+/* Research figures */
+.figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 1.5rem; }
+.figs figure { margin: 0; }
+.figs .span2 { grid-column: span 2; }
+.figs canvas { display: block; width: 100%; aspect-ratio: 320 / 210; background: var(--panel); border-radius: 4px; }
+.figs #fig-qc { aspect-ratio: 860 / 270; }
+figcaption { margin-top: .5rem; font-size: .8rem; line-height: 1.45; color: var(--muted); }
+figcaption b { color: var(--text); }
+html:not(.js) #research { display: none; }
 
-  /* Lower part: two columns */
-  .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 3.5rem; }
+/* Lower part: two columns */
+.cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 3.5rem; }
 
-  /* Tabs */
-  .tablist { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin: 0 0 1.1rem; }
-  .tablist button {
-    font: inherit; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent;
-    padding: .1rem 0; cursor: pointer;
-  }
-  .tablist button:hover { color: var(--text); }
-  .tablist button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--link); }
-  .tablist button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-  .tablist[hidden], .tablist button[hidden] { display: none; }
-  html:not(.js) .tablist { display: none; }
-  html:not(.js) [role="tabpanel"][hidden] { display: block; }
-  html:not(.js) [role="tabpanel"][hidden]:not(:has(li)) { display: none; }
-  .js .nojs { display: none; }
+/* Tabs */
+.tablist { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin: 0 0 1.1rem; }
+.tablist button {
+font: inherit; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent;
+padding: .1rem 0; cursor: pointer;
+}
+.tablist button:hover { color: var(--text); }
+.tablist button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--link); }
+.tablist button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.tablist[hidden], .tablist button[hidden] { display: none; }
+html:not(.js) .tablist { display: none; }
+html:not(.js) [role="tabpanel"][hidden] { display: block; }
+html:not(.js) [role="tabpanel"][hidden]:not(:has(li)) { display: none; }
+.js .nojs { display: none; }
 
-  .dated { list-style: none; padding: 0; }
-  .dated li { display: grid; grid-template-columns: 3.5rem 1fr; }
-  .dated li > span:first-child { color: var(--muted); }
+.dated { list-style: none; padding: 0; }
+.dated li { display: grid; grid-template-columns: 3.5rem 1fr; }
+.dated li > span:first-child { color: var(--muted); }
 
-  dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.1rem; margin: 0; }
-  dt { color: var(--muted); }
-  dd { margin: 0; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.1rem; margin: 0; }
+dt { color: var(--muted); }
+dd { margin: 0; }
 
-  @media (max-width: 900px) {
-    main { padding: 2.5rem 1.5rem 3rem; }
-    .top { grid-template-columns: 1fr; gap: 1.75rem; }
-    .id { display: flex; gap: 1.5rem; align-items: center; }
-    .id img { width: 140px; height: 140px; margin: 0; flex-shrink: 0; }
-    .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .figs { grid-auto-flow: dense; }
-    .figs .span2 { grid-column: 1 / -1; }
-    .cols { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 600px) {
-    body { font-size: 14.5px; }
-    main { padding: 2rem 1.25rem 3rem; }
-    .theme { position: absolute; }
-    .id { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    .id img { width: 120px; height: 120px; }
-    .figs { grid-template-columns: 1fr; }
-    dl { grid-template-columns: 1fr; gap: 0; }
-    dd { margin-bottom: .6rem; }
-  }
+@media (max-width: 900px) {
+main { padding: 2.5rem 1.5rem 3rem; }
+.top { grid-template-columns: 1fr; gap: 1.75rem; }
+.id { display: flex; gap: 1.5rem; align-items: center; }
+.id img { width: 140px; height: 140px; margin: 0; flex-shrink: 0; }
+.figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.figs { grid-auto-flow: dense; }
+.figs .span2 { grid-column: 1 / -1; }
+.cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+body { font-size: 14.5px; }
+main { padding: 2rem 1.25rem 3rem; }
+.theme { position: absolute; }
+.id { flex-direction: column; align-items: flex-start; gap: 1rem; }
+.id img { width: 120px; height: 120px; }
+.figs { grid-template-columns: 1fr; }
+dl { grid-template-columns: 1fr; gap: 0; }
+dd { margin-bottom: .6rem; }
+}
 </style>
 </head>
 <body>
 
 <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
-  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
 </button>
 
 <main>
 
 <div class="top">
-  <div class="id">
-    <img src="mahbub_new.jpeg" alt="Photo of Mahbub Rahaman">
-    <div>
-      <h1>Mahbub Rahaman</h1>
-      <p>Postdoctoral Fellow</p>
-      <p>Department of Physics</p>
-      <p>Harish-Chandra Research Institute</p>
-      <p>Prayagraj 211019, India</p>
-      <p><a href="mailto:mahbub.phys@gmail.com">mahbub.phys@gmail.com</a></p>
-      <p class="links">
-        <a href="https://scholar.google.com/citations?user=MglB6PoAAAAJ&amp;hl=en">Google Scholar</a> &middot;
-        <a href="https://arxiv.org/a/rahaman_m_3">arXiv</a> &middot;
-        <a href="https://orcid.org/0000-0002-7455-2364">ORCID</a> &middot;
-        <a href="https://github.com/rahmahi">GitHub</a> &middot;
-        <a href="https://www.researchgate.net/profile/Mahbub-Rahaman">ResearchGate</a> &middot;
-        <a href="http://academictree.org/physics/tree.php?pid=958625&amp;pnodecount=5&amp;cnodecount=3&amp;fontsize=1">Academic Tree</a>
-      </p>
-    </div>
-  </div>
+<div class="id">
+<img src="mahbub_new.jpeg" alt="Photo of Mahbub Rahaman">
+<div>
+<h1>Mahbub Rahaman</h1>
+<p>Postdoctoral Fellow</p>
+<p>Department of Physics</p>
+<p>Harish-Chandra Research Institute</p>
+<p>Prayagraj 211019, India</p>
+<p><a href="mailto:mahbub.phys@gmail.com">mahbub.phys@gmail.com</a></p>
+<p class="links">
+<a href="https://scholar.google.com/citations?user=MglB6PoAAAAJ&amp;hl=en">Google Scholar</a> &middot;
+<a href="https://arxiv.org/a/rahaman_m_3">arXiv</a> &middot;
+<a href="https://orcid.org/0000-0002-7455-2364">ORCID</a> &middot;
+<a href="https://github.com/rahmahi">GitHub</a> &middot;
+<a href="https://www.researchgate.net/profile/Mahbub-Rahaman">ResearchGate</a> &middot;
+<a href="http://academictree.org/physics/tree.php?pid=958625&amp;pnodecount=5&amp;cnodecount=3&amp;fontsize=1">Academic Tree</a>
+</p>
+</div>
+</div>
 
-  <div class="bio">
-    <p>I am a postdoctoral fellow at the Harish-Chandra Research Institute (HRI), Prayagraj, where I work with <a href="https://sites.google.com/cornell.edu/sayan">Dr. Sayan Choudhury</a> under India's National Quantum Mission. I received my Ph.D. in physics from the University of Burdwan in 2025, advised by <a href="https://sites.google.com/phys.buruniv.ac.in/home-page-of-analabha-roy/?pli=1&amp;authuser=0">Dr. Analabha Roy</a>.</p>
-    <p>My research is in non-equilibrium quantum many-body physics. I study how isolated quantum systems thermalize and the routes by which they can avoid it, such as many-body localization, quantum scars and Hilbert-space fragmentation. Much of this work is on periodically driven (Floquet) systems and the phases they host, including discrete time crystals and chimera-like states. I am also interested in topological phases of matter, quantum metrology and neural-network methods for many-body problems.</p>
-    <p>My work is mostly analytical, combined with numerical simulation. Analytical work is how I understand the physics of a problem: which mechanism is responsible, and why. Numerical simulation is how I find out whether that understanding is actually true, since interacting many-body systems rarely allow exact solutions.</p>
-  </div>
+<div class="bio">
+<p>I am a postdoctoral fellow at the Harish-Chandra Research Institute (HRI), Prayagraj, where I work with <a href="https://sites.google.com/cornell.edu/sayan">Dr. Sayan Choudhury</a> under India's National Quantum Mission. I received my Ph.D. in physics from the University of Burdwan in 2025, advised by <a href="https://sites.google.com/phys.buruniv.ac.in/home-page-of-analabha-roy/?pli=1&amp;authuser=0">Dr. Analabha Roy</a>.</p>
+<p>My research is in non-equilibrium quantum many-body physics. I study how isolated quantum systems thermalize and the routes by which they can avoid it, such as many-body localization, quantum scars and Hilbert-space fragmentation. Much of this work is on periodically driven (Floquet) systems and the phases they host, including discrete time crystals and chimera-like states. I am also interested in topological phases of matter, quantum metrology and neural-network methods for many-body problems.</p>
+<p>My work is mostly analytical, combined with numerical simulation. Analytical work is how I understand the physics of a problem: which mechanism is responsible, and why. Numerical simulation is how I find out whether that understanding is actually true, since interacting many-body systems rarely allow exact solutions.</p>
+</div>
 </div>
 
 <section id="research">
 <h2>Research</h2>
 <div class="figs">
-  <figure>
-    <canvas id="fig-therm" role="img" aria-label="Animated plot of the imbalance over time for a thermalizing system, a many-body localized system and a system with quantum scars."></canvas>
-    <figcaption><b>Thermalization and how to evade it.</b> Memory of an initial Néel pattern: lost when the system thermalizes, partly kept under many-body localization, and revived by quantum scars (schematic).</figcaption>
-  </figure>
-  <figure>
-    <canvas id="fig-floquet" role="img" aria-label="Animated Bloch sphere showing a spin driven by a periodic field, with stroboscopic points lying on a circle."></canvas>
-    <figcaption><b>Floquet driving.</b> Sampled once per period (dots), a driven spin circles a fixed Floquet axis.</figcaption>
-  </figure>
-  <figure>
-    <canvas id="fig-dtc" role="img" aria-label="Animated spin chain flipping every drive period, with a plot of stroboscopic magnetization showing period doubling."></canvas>
-    <figcaption><b>Discrete time crystal.</b> Interactions lock the spins to twice the drive period (blue); without them the signal beats (gray).</figcaption>
-  </figure>
-  <figure class="span2">
-    <canvas id="fig-qc" role="img" aria-label="Animated diagram: a kicked Ising spin chain mapped onto a quantum circuit. Each drive period is one layer of single-qubit rotations and two-qubit ZZ gates, repeated n times and then measured; the measured magnetization alternates sign every period."></canvas>
-    <figcaption><b>Driven spin chains on a quantum computer.</b> Each spin becomes a qubit and one drive period becomes one layer of gates: single-qubit rotations for the kick, two-qubit ZZ gates for the interactions. Repeating the layer n times and measuring gives the stroboscopic dynamics, here the period doubling of a time crystal, damped by hardware noise.</figcaption>
-  </figure>
-  <figure>
-    <canvas id="fig-sense" role="img" aria-label="Animated Ramsey sequence with a phase dial: a single spin and an entangled GHZ state accumulate phase, the entangled one N times faster. A log-log plot shows the uncertainty falling as 1 over square root of N at the standard quantum limit and as 1 over N at the Heisenberg limit."></canvas>
-    <figcaption><b>Quantum sensing.</b> In a Ramsey sequence, entangled (GHZ) probes pick up a field's phase N times faster than independent spins, beating the standard quantum limit 1/√N toward the Heisenberg limit 1/N.</figcaption>
-  </figure>
+<figure>
+<canvas id="fig-therm" role="img" aria-label="Animated plot of the imbalance over time for a thermalizing system, a many-body localized system and a system with quantum scars."></canvas>
+<figcaption><b>Thermalization and how to evade it.</b> Memory of an initial Néel pattern: lost when the system thermalizes, partly kept under many-body localization, and revived by quantum scars (schematic).</figcaption>
+</figure>
+<figure>
+<canvas id="fig-floquet" role="img" aria-label="Animated Bloch sphere showing a spin driven by a periodic field, with stroboscopic points lying on a circle."></canvas>
+<figcaption><b>Floquet driving.</b> Sampled once per period (dots), a driven spin circles a fixed Floquet axis.</figcaption>
+</figure>
+<figure>
+<canvas id="fig-dtc" role="img" aria-label="Animated spin chain flipping every drive period, with a plot of stroboscopic magnetization showing period doubling."></canvas>
+<figcaption><b>Discrete time crystal.</b> Interactions lock the spins to twice the drive period (blue); without them the signal beats (gray).</figcaption>
+</figure>
+<figure class="span2">
+<canvas id="fig-qc" role="img" aria-label="Animated diagram: a kicked Ising spin chain mapped onto a quantum circuit. Each drive period is one layer of single-qubit rotations and two-qubit ZZ gates, repeated n times and then measured; the measured magnetization alternates sign every period."></canvas>
+<figcaption><b>Driven spin chains on a quantum computer.</b> Each spin becomes a qubit and one drive period becomes one layer of gates: single-qubit rotations for the kick, two-qubit ZZ gates for the interactions. Repeating the layer n times and measuring gives the stroboscopic dynamics, here the period doubling of a time crystal, damped by hardware noise.</figcaption>
+</figure>
+<figure>
+<canvas id="fig-sense" role="img" aria-label="Animated Ramsey sequence with a phase dial: a single spin and an entangled GHZ state accumulate phase, the entangled one N times faster. A log-log plot shows the uncertainty falling as 1 over square root of N at the standard quantum limit and as 1 over N at the Heisenberg limit."></canvas>
+<figcaption><b>Quantum sensing.</b> In a Ramsey sequence, entangled (GHZ) probes pick up a field's phase N times faster than independent spins, beating the standard quantum limit 1/√N toward the Heisenberg limit 1/N.</figcaption>
+</figure>
 </div>
 </section>
 
 <div class="cols">
 <div>
 
+<section>
+<h2>Professional service</h2>
+<ul>
+<li>Peer reviewer for <i><a href="https://iopscience.iop.org/journal/0953-8984">Journal of Physics: Condensed Matter</a></i>, IOP Publishing, 2026–present</li>
+</ul>
+</section>
+
 <section id="publications">
 <h2>Publications</h2>
 <div class="tablist" role="tablist" aria-label="Publications by area">
-  <button type="button" role="tab" id="tab-pphys" aria-controls="pubs-physics" aria-selected="true">Physics</button>
-  <button type="button" role="tab" id="tab-pother" aria-controls="pubs-others" aria-selected="false">Interdisciplinary</button>
+<button type="button" role="tab" id="tab-pphys" aria-controls="pubs-physics" aria-selected="true">Physics</button>
+<button type="button" role="tab" id="tab-pother" aria-controls="pubs-others" aria-selected="false">Interdisciplinary</button>
 </div>
 <div role="tabpanel" id="pubs-physics" aria-labelledby="tab-pphys">
-  <h3>Journal articles</h3>
-  <ol>
-    <li><b>M. Rahaman</b> and A. Roy, “Discrete time crystal order in spin chains enabled by Floquet flat bands,” <a href="https://doi.org/10.1103/rzj3-fb2n"><i>Phys. Rev. B</i> 114, 034311 (2026)</a>.</li>
-    <li><b>M. Rahaman</b>, A. Sakurai and A. Roy, “Time crystal embodies chimeralike state in periodically driven quantum spin system,” <a href="https://doi.org/10.1088/1367-2630/ad5757"><i>New J. Phys.</i> 26, 063035 (2024)</a>.</li>
-    <li><b>M. Rahaman</b>, T. Mori and A. Roy, “Phase crossover induced by dynamical many-body localization in periodically driven long-range spin systems,” <a href="https://doi.org/10.1103/PhysRevB.109.104311"><i>Phys. Rev. B</i> 109, 104311 (2024)</a>.</li>
-    <li>S. K. Mondal, S. Pal, A. Sen, <b>M. Rahaman</b> and S. K. Midya, “Long-lasting disturbances in the mid-latitude sub-ionospheric VLF radio signals due to the super geomagnetic storm of 17 March 2015,” <a href="https://doi.org/10.1016/j.asr.2021.04.044"><i>Adv. Space Res.</i> 68, 2295–2308 (2021)</a>.</li>
-  </ol>
-  <h3>Preprints</h3>
-  <ol>
-    <li>R. Chandra, <b>M. Rahaman</b>, S. Majumdar, A. Roy and S. Sarkar, “Integrable Floquet time crystals in one dimension,” under review (2025).
-      <a href="https://arxiv.org/abs/2510.04326">arXiv:2510.04326</a></li>
-  </ol>
-  <h3>In preparation</h3>
-  <ol>
-    <li><b>M. Rahaman</b> and S. Choudhury, “Aleatoric time crystals: controlled temporal disorder in spatio-temporal order.”</li>
-    <li><b>M. Rahaman</b>, S. Majumdar and A. Roy, “Quantum heat engine in DMBL-constrained periodically driven clean spin chain.”</li>
-  </ol>
+<h3>Journal articles</h3>
+<ol>
+<li><b>M. Rahaman</b> and A. Roy, “Discrete time crystal order in spin chains enabled by Floquet flat bands,” <a href="https://doi.org/10.1103/rzj3-fb2n"><i>Phys. Rev. B</i> 114, 034311 (2026)</a>.</li>
+<li><b>M. Rahaman</b>, A. Sakurai and A. Roy, “Time crystal embodies chimeralike state in periodically driven quantum spin system,” <a href="https://doi.org/10.1088/1367-2630/ad5757"><i>New J. Phys.</i> 26, 063035 (2024)</a>.</li>
+<li><b>M. Rahaman</b>, T. Mori and A. Roy, “Phase crossover induced by dynamical many-body localization in periodically driven long-range spin systems,” <a href="https://doi.org/10.1103/PhysRevB.109.104311"><i>Phys. Rev. B</i> 109, 104311 (2024)</a>.</li>
+<li>S. K. Mondal, S. Pal, A. Sen, <b>M. Rahaman</b> and S. K. Midya, “Long-lasting disturbances in the mid-latitude sub-ionospheric VLF radio signals due to the super geomagnetic storm of 17 March 2015,” <a href="https://doi.org/10.1016/j.asr.2021.04.044"><i>Adv. Space Res.</i> 68, 2295–2308 (2021)</a>.</li>
+</ol>
+<h3>Preprints</h3>
+<ol>
+<li>R. Chandra, <b>M. Rahaman</b>, S. Majumdar, A. Roy and S. Sarkar, “Integrable Floquet time crystals in one dimension,” under review (2025).
+<a href="https://arxiv.org/abs/2510.04326">arXiv:2510.04326</a></li>
+</ol>
+<h3>In preparation</h3>
+<ol>
+<li><b>M. Rahaman</b> and S. Choudhury, “Aleatoric time crystals: controlled temporal disorder in spatio-temporal order.”</li>
+<li><b>M. Rahaman</b>, S. Majumdar and A. Roy, “Quantum heat engine in DMBL-constrained periodically driven clean spin chain.”</li>
+</ol>
 </div>
 <div role="tabpanel" id="pubs-others" aria-labelledby="tab-pother" hidden>
-  <h3 class="nojs">Interdisciplinary</h3>
-  <ol>
-    <li>R. Biswas, R. K. Roy, U. Halder, O. Das, A. S. Panja, A. Roy, R. Chandra, <b>M. Rahaman</b>, S. K. Hira and R. Bandopadhyay, “Docking and molecular dynamics reveal strain-level variation in antibiotic-target interactions of <i>Pseudomonas aeruginosa</i>,” <a href="https://doi.org/10.3389/fbinf.2026.1889645"><i>Front. Bioinform.</i> 6, 1889645 (2026)</a>.</li>
-  </ol>
+<h3 class="nojs">Interdisciplinary</h3>
+<ol>
+<li>R. Biswas, R. K. Roy, U. Halder, O. Das, A. S. Panja, A. Roy, R. Chandra, <b>M. Rahaman</b>, S. K. Hira and R. Bandopadhyay, “Docking and molecular dynamics reveal strain-level variation in antibiotic-target interactions of <i>Pseudomonas aeruginosa</i>,” <a href="https://doi.org/10.3389/fbinf.2026.1889645"><i>Front. Bioinform.</i> 6, 1889645 (2026)</a>.</li>
+</ol>
 </div>
 </section>
 
 <section>
 <h2>Positions and education</h2>
 <ul>
-  <li>Postdoctoral Fellow, Harish-Chandra Research Institute, 2025–present
-    <span class="sub">Quantum sensing and metrology, non-equilibrium many-body dynamics. Mentor: <a href="https://sites.google.com/cornell.edu/sayan">Sayan Choudhury</a>.</span></li>
-  <li>Ph.D. in Physics, The University of Burdwan, 2025
-    <span class="sub">Thesis: Symmetry Breaking and Quantum Localization in Periodically Driven Many-Body Systems. Advisor: <a href="https://sites.google.com/phys.buruniv.ac.in/home-page-of-analabha-roy/?pli=1&amp;authuser=0">Analabha Roy</a>.</span></li>
-  <li>Summer School in Quantum Information and Technology, IISER Kolkata, June–July 2021</li>
-  <li>M.Sc. in Physics
-    <span class="sub">Dissertation: Response of very low frequency (VLF) waves to solar flares of varying strengths at different times of the day. Advisor: <a href="https://scholar.google.com/citations?user=qk6WG6gAAAAJ&amp;hl=en">Sushanta K. Mondal</a>.</span></li>
-  <li>B.Sc. (Honours) in Physics</li>
+<li>Postdoctoral Fellow, Harish-Chandra Research Institute, 2025–present
+<span class="sub">Quantum sensing and metrology, non-equilibrium many-body dynamics. Mentor: <a href="https://sites.google.com/cornell.edu/sayan">Sayan Choudhury</a>.</span></li>
+<li>Ph.D. in Physics, The University of Burdwan, 2025
+<span class="sub">Thesis: Symmetry Breaking and Quantum Localization in Periodically Driven Many-Body Systems. Advisor: <a href="https://sites.google.com/phys.buruniv.ac.in/home-page-of-analabha-roy/?pli=1&amp;authuser=0">Analabha Roy</a>.</span></li>
+<li>Summer School in Quantum Information and Technology, IISER Kolkata, June–July 2021</li>
+<li>M.Sc. in Physics
+<span class="sub">Dissertation: Response of very low frequency (VLF) waves to solar flares of varying strengths at different times of the day. Advisor: <a href="https://scholar.google.com/citations?user=qk6WG6gAAAAJ&amp;hl=en">Sushanta K. Mondal</a>.</span></li>
+<li>B.Sc. (Honours) in Physics</li>
 </ul>
 </section>
 
@@ -259,57 +266,56 @@
 <section id="news">
 <h2>News</h2>
 <div class="tablist" role="tablist" aria-label="News by year">
-  <button type="button" role="tab" id="tab-n2026" aria-controls="news-2026" aria-selected="true">2026</button>
-  <button type="button" role="tab" id="tab-n2025" aria-controls="news-2025" aria-selected="false">2025</button>
-  <button type="button" role="tab" id="tab-n2024" aria-controls="news-2024" aria-selected="false">2024</button>
+<button type="button" role="tab" id="tab-n2026" aria-controls="news-2026" aria-selected="true">2026</button>
+<button type="button" role="tab" id="tab-n2025" aria-controls="news-2025" aria-selected="false">2025</button>
+<button type="button" role="tab" id="tab-n2024" aria-controls="news-2024" aria-selected="false">2024</button>
 </div>
 <div role="tabpanel" id="news-2026" aria-labelledby="tab-n2026">
-  <h3 class="nojs">2026</h3>
-  <ul>
-    <li>“Docking and molecular dynamics reveal strain-level variation in antibiotic-target interactions of <i>Pseudomonas aeruginosa</i>” is published in <i>Frontiers in Bioinformatics</i>.</li>
-    <li>Presented my work at <i>Quantum Peeks</i>, an international conference at IIT Mandi, Himachal Pradesh.</li>
-    <li>“Discrete time crystal order in spin chains enabled by Floquet flat bands” is published in <i>Physical Review B</i>.</li>
-    <li>Served as a referee for <i>Journal of Physics: Condensed Matter</i> (IOP).</li>
-  </ul>
+<h3 class="nojs">2026</h3>
+<ul>
+<li>“Docking and molecular dynamics reveal strain-level variation in antibiotic-target interactions of <i>Pseudomonas aeruginosa</i>” is published in <i>Frontiers in Bioinformatics</i>.</li>
+<li>Presented my work at <i>Quantum Peeks</i>, an international conference at IIT Mandi, Himachal Pradesh.</li>
+<li>“Discrete time crystal order in spin chains enabled by Floquet flat bands” is published in <i>Physical Review B</i>.</li>
+<li>Served as a referee for <i>Journal of Physics: Condensed Matter</i> (IOP).</li>
+</ul>
 </div>
 <div role="tabpanel" id="news-2025" aria-labelledby="tab-n2025" hidden>
-  <h3 class="nojs">2025</h3>
-  <ul>
-    <li>“Integrable Floquet time crystals in one dimension” (with R. Chandra, S. Majumdar, A. Roy and S. Sarkar) is on arXiv and submitted to <i>Physical Review B</i>.</li>
-    <li>Joined HRI as a postdoctoral fellow on a National Quantum Mission project.</li>
-    <li>Defended my Ph.D. thesis, “Symmetry Breaking and Quantum Localization in Periodically Driven Many-Body Systems”.</li>
-  </ul>
+<h3 class="nojs">2025</h3>
+<ul>
+<li>“Integrable Floquet time crystals in one dimension” (with R. Chandra, S. Majumdar, A. Roy and S. Sarkar) is on arXiv and submitted to <i>Physical Review B</i>.</li>
+<li>Joined HRI as a postdoctoral fellow on a National Quantum Mission project.</li>
+<li>Defended my Ph.D. thesis, “Symmetry Breaking and Quantum Localization in Periodically Driven Many-Body Systems”.</li>
+</ul>
 </div>
 <div role="tabpanel" id="news-2024" aria-labelledby="tab-n2024" hidden>
-  <h3 class="nojs">2024</h3>
-  <ul>
-    <li>“Time crystal embodies chimeralike state in periodically driven quantum spin system” (with A. Sakurai and A. Roy) is published in <i>New Journal of Physics</i>.</li>
-    <li>“Phase crossover induced by dynamical many-body localization in periodically driven long-range spin systems” (with T. Mori and A. Roy) is published in <i>Physical Review B</i>.</li>
-  </ul>
+<h3 class="nojs">2024</h3>
+<ul>
+<li>“Time crystal embodies chimeralike state in periodically driven quantum spin system” (with A. Sakurai and A. Roy) is published in <i>New Journal of Physics</i>.</li>
+<li>“Phase crossover induced by dynamical many-body localization in periodically driven long-range spin systems” (with T. Mori and A. Roy) is published in <i>Physical Review B</i>.</li>
+</ul>
 </div>
 </section>
 
 <section>
 <h2>Computing</h2>
 <dl>
-  <dt>Languages</dt><dd>Julia, Python, C, Fortran, Mathematica</dd>
-  <dt>Libraries</dt><dd>QuTiP, Quimb, Qiskit, NumPy, SciPy</dd>
-  <dt>Methods</dt><dd>Exact diagonalization, Krylov-Chebyshev method, Tensor networks (TEBD)</dd>
-  <dt>HPC</dt><dd>SLURM, PBS, PETSc, parallel computing on clusters</dd>
+<dt>Languages</dt><dd>Julia, Python, C, Fortran, Mathematica</dd>
+<dt>Libraries</dt><dd>QuTiP, Quimb, Qiskit, NumPy, SciPy</dd>
+<dt>Methods</dt><dd>Exact diagonalization, Krylov-Chebyshev method, Tensor networks (TEBD)</dd>
+<dt>HPC</dt><dd>SLURM, PBS, PETSc, parallel computing on clusters</dd>
 </dl>
 </section>
 
 <section>
 <h2>Honours</h2>
 <ul class="dated">
-  <li><span>2019</span><span>Graduate Aptitude Test in Engineering (GATE)</span></li>
-  <li><span>2016</span><span>Anveshan Research Convention, East Zone</span></li>
+<li><span>2016</span><span>Anveshan Research Convention, East Zone</span></li>
 </ul>
 </section>
 
 <section>
 <h2>Hobbies</h2>
-<p>Away from physics, I enjoy travelling and hiking, painting, and meditation.</p>
+<p>Outside my academic and technical pursuits, I enjoy travelling, hiking, and painting.</p>
 </section>
 
 </aside>
@@ -319,631 +325,632 @@
 
 <script>
 (function () {
-  'use strict';
-  var root = document.documentElement;
-  var onThemeChange = function () {};
+'use strict';
+var root = document.documentElement;
+var onThemeChange = function () {};
 
-  /* ---------- Light/dark switch ---------- */
-  var themeBtn = document.getElementById('theme');
-  function isDark() { return root.getAttribute('data-theme') === 'dark'; }
-  function syncThemeLabel() {
-    var label = isDark() ? 'Switch to light mode' : 'Switch to dark mode';
-    themeBtn.setAttribute('aria-label', label);
-    themeBtn.title = label;
-  }
-  themeBtn.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    syncThemeLabel();
-    onThemeChange();
-  });
-  syncThemeLabel();
+/* ---------- Light/dark switch ---------- */
+var themeBtn = document.getElementById('theme');
+function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+function syncThemeLabel() {
+var label = isDark() ? 'Switch to light mode' : 'Switch to dark mode';
+themeBtn.setAttribute('aria-label', label);
+themeBtn.title = label;
+}
+themeBtn.addEventListener('click', function () {
+var next = isDark() ? 'light' : 'dark';
+root.setAttribute('data-theme', next);
+try { localStorage.setItem('theme', next); } catch (e) {}
+syncThemeLabel();
+onThemeChange();
+});
+syncThemeLabel();
 
-  /* ---------- Tabs (a tab whose list is empty is hidden) ---------- */
-  document.querySelectorAll('[role="tablist"]').forEach(function (list) {
-    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]')).filter(function (t) {
-      var panel = document.getElementById(t.getAttribute('aria-controls'));
-      if (panel && panel.querySelector('li')) return true;
-      t.hidden = true;
-      if (panel) panel.hidden = true;
-      return false;
-    });
-    if (!tabs.length) return;
-    if (tabs.length < 2) list.hidden = true;
-    function select(tab) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(t); });
-      t.addEventListener('keydown', function (e) {
-        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (!d) return;
-        var next = tabs[(i + d + tabs.length) % tabs.length];
-        select(next);
-        next.focus();
-      });
-    });
-    select(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0]);
-  });
+/* ---------- Tabs (a tab whose list is empty is hidden) ---------- */
+document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]')).filter(function (t) {
+var panel = document.getElementById(t.getAttribute('aria-controls'));
+if (panel && panel.querySelector('li')) return true;
+t.hidden = true;
+if (panel) panel.hidden = true;
+return false;
+});
+if (!tabs.length) return;
+if (tabs.length < 2) list.hidden = true;
+function select(tab) {
+tabs.forEach(function (t) {
+var on = t === tab;
+t.setAttribute('aria-selected', on ? 'true' : 'false');
+t.tabIndex = on ? 0 : -1;
+document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+});
+}
+tabs.forEach(function (t, i) {
+t.addEventListener('click', function () { select(t); });
+t.addEventListener('keydown', function (e) {
+var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+if (!d) return;
+var next = tabs[(i + d + tabs.length) % tabs.length];
+select(next);
+next.focus();
+});
+});
+select(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0]);
+});
 
-  /* ---------- Figures ---------- */
-  if (!window.HTMLCanvasElement) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TAU = Math.PI * 2;
-  var FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif';
-  var C = {};
-  function readColors() {
-    var cs = getComputedStyle(root);
-    ['bg', 'panel', 'text', 'muted', 'link', 'accent', 'rule'].forEach(function (k) {
-      C[k] = cs.getPropertyValue('--' + k).trim();
-    });
-  }
-  readColors();
+/* ---------- Figures ---------- */
+if (!window.HTMLCanvasElement) return;
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var TAU = Math.PI * 2;
+var FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif';
+var C = {};
+function readColors() {
+var cs = getComputedStyle(root);
+['bg', 'panel', 'text', 'muted', 'link', 'accent', 'rule'].forEach(function (k) {
+C[k] = cs.getPropertyValue('--' + k).trim();
+});
+}
+readColors();
 
-  function rng(seed) {
-    return function () {
-      seed = (seed + 0x6D2B79F5) | 0;
-      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-  function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+function rng(seed) {
+return function () {
+seed = (seed + 0x6D2B79F5) | 0;
+var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+}
+function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function clamp01(x) { return Math.max(0, Math.min(1, x)); }
 
-  // Drawing helpers. Coordinates are in figure units; line widths are in CSS pixels.
-  function makeG(ctx, px) {
-    var G = { ctx: ctx, px: px };
-    G.stroke = function (color, w, alpha, dash) {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = w * px;
-      ctx.globalAlpha = alpha == null ? 1 : alpha;
-      ctx.setLineDash(dash ? dash.map(function (v) { return v * px; }) : []);
-    };
-    G.line = function (x1, y1, x2, y2) {
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    };
-    G.dot = function (x, y, r, color, alpha) {
-      ctx.globalAlpha = alpha == null ? 1 : alpha;
-      ctx.fillStyle = color;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
-    };
-    G.ring = function (x, y, r, color, w, alpha) {
-      G.dot(x, y, r, C.panel, alpha);
-      G.stroke(color, w, alpha);
-      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke();
-    };
-    G.font = function (size, italic) {
-      ctx.font = (italic ? 'italic ' : '') + Math.max(size, 10 * px) + 'px ' + FONT;
-    };
-    G.text = function (str, x, y, o) {
-      o = o || {};
-      G.font(o.size || 12, o.italic);
-      ctx.globalAlpha = o.alpha == null ? 1 : o.alpha;
-      ctx.fillStyle = o.color || C.muted;
-      ctx.textAlign = o.align || 'left';
-      ctx.textBaseline = o.base || 'alphabetic';
-      ctx.fillText(str, x, y);
-    };
-    G.width = function (str, size, italic) {
-      G.font(size || 12, italic);
-      return ctx.measureText(str).width;
-    };
-    // Arrow centred on (x, y); ang = 0 points up, positive angles turn clockwise.
-    G.arrow = function (x, y, ang, len, color, w, alpha) {
-      var dx = Math.sin(ang), dy = -Math.cos(ang), h = len / 2, hs = Math.min(len * 0.28, 7);
-      var tx = x + dx * h, ty = y + dy * h;
-      G.stroke(color, w, alpha);
-      G.line(x - dx * h, y - dy * h, tx, ty);
-      ctx.beginPath();
-      ctx.moveTo(tx - dx * hs - dy * hs * 0.6, ty - dy * hs + dx * hs * 0.6);
-      ctx.lineTo(tx, ty);
-      ctx.lineTo(tx - dx * hs + dy * hs * 0.6, ty - dy * hs - dx * hs * 0.6);
-      ctx.stroke();
-    };
-    return G;
-  }
+// Drawing helpers. Coordinates are in figure units; line widths are in CSS pixels.
+function makeG(ctx, px) {
+var G = { ctx: ctx, px: px };
+G.stroke = function (color, w, alpha, dash) {
+ctx.strokeStyle = color;
+ctx.lineWidth = w * px;
+ctx.globalAlpha = alpha == null ? 1 : alpha;
+ctx.setLineDash(dash ? dash.map(function (v) { return v * px; }) : []);
+};
+G.line = function (x1, y1, x2, y2) {
+ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+};
+G.dot = function (x, y, r, color, alpha) {
+ctx.globalAlpha = alpha == null ? 1 : alpha;
+ctx.fillStyle = color;
+ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+};
+G.ring = function (x, y, r, color, w, alpha) {
+G.dot(x, y, r, C.panel, alpha);
+G.stroke(color, w, alpha);
+ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke();
+};
+G.font = function (size, italic) {
+ctx.font = (italic ? 'italic ' : '') + Math.max(size, 10 * px) + 'px ' + FONT;
+};
+G.text = function (str, x, y, o) {
+o = o || {};
+G.font(o.size || 12, o.italic);
+ctx.globalAlpha = o.alpha == null ? 1 : o.alpha;
+ctx.fillStyle = o.color || C.muted;
+ctx.textAlign = o.align || 'left';
+ctx.textBaseline = o.base || 'alphabetic';
+ctx.fillText(str, x, y);
+};
+G.width = function (str, size, italic) {
+G.font(size || 12, italic);
+return ctx.measureText(str).width;
+};
+// Arrow centred on (x, y); ang = 0 points up, positive angles turn clockwise.
+G.arrow = function (x, y, ang, len, color, w, alpha) {
+var dx = Math.sin(ang), dy = -Math.cos(ang), h = len / 2, hs = Math.min(len * 0.28, 7);
+var tx = x + dx * h, ty = y + dy * h;
+G.stroke(color, w, alpha);
+G.line(x - dx * h, y - dy * h, tx, ty);
+ctx.beginPath();
+ctx.moveTo(tx - dx * hs - dy * hs * 0.6, ty - dy * hs + dx * hs * 0.6);
+ctx.lineTo(tx, ty);
+ctx.lineTo(tx - dx * hs + dy * hs * 0.6, ty - dy * hs - dx * hs * 0.6);
+ctx.stroke();
+};
+return G;
+}
 
-  var figs = [];
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.target._fig) { if (e.isIntersecting) e.target._fig.start(); else e.target._fig.stop(); }
-    });
-  }, { rootMargin: '60px' }) : null;
+var figs = [];
+var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+entries.forEach(function (e) {
+if (e.target._fig) { if (e.isIntersecting) e.target._fig.start(); else e.target._fig.stop(); }
+});
+}, { rootMargin: '60px' }) : null;
 
-  // size(cssWidth) -> [W, H] in figure units; still = time shown when motion is reduced.
-  function figure(id, size, still, draw) {
-    var cv = document.getElementById(id);
-    if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d');
-    var t = reduce ? still : 0, last = 0, running = false;
-    function paint() {
-      var w = cv.clientWidth;
-      if (!w) return;
-      var d = size(w), W = d[0], H = d[1], h = w * H / W;
-      cv.style.height = h + 'px';
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var bw = Math.round(w * dpr), bh = Math.round(h * dpr);
-      if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
-      var s = w / W;
-      ctx.setTransform(dpr * s, 0, 0, dpr * s, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      draw(makeG(ctx, 1 / s), t, W, H);
-      ctx.globalAlpha = 1;
-      ctx.setLineDash([]);
-    }
-    function frame(now) {
-      if (!running) return;
-      if (last) t += Math.min((now - last) / 1000, 0.05);
-      last = now;
-      paint();
-      requestAnimationFrame(frame);
-    }
-    var f = {
-      paint: paint,
-      start: function () { if (reduce || running) return; running = true; last = 0; requestAnimationFrame(frame); },
-      stop: function () { running = false; }
-    };
-    cv._fig = f;
-    figs.push(f);
-    paint();
-    if (io) io.observe(cv); else f.start();
-  }
+// size(cssWidth) -> [W, H] in figure units; still = time shown when motion is reduced.
+function figure(id, size, still, draw) {
+var cv = document.getElementById(id);
+if (!cv || !cv.getContext) return;
+var ctx = cv.getContext('2d');
+var t = reduce ? still : 0, last = 0, running = false;
+function paint() {
+var w = cv.clientWidth;
+if (!w) return;
+var d = size(w), W = d[0], H = d[1], h = w * H / W;
+cv.style.height = h + 'px';
+var dpr = Math.min(window.devicePixelRatio || 1, 2);
+var bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+var s = w / W;
+ctx.setTransform(dpr * s, 0, 0, dpr * s, 0, 0);
+ctx.clearRect(0, 0, W, H);
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+draw(makeG(ctx, 1 / s), t, W, H);
+ctx.globalAlpha = 1;
+ctx.setLineDash([]);
+}
+function frame(now) {
+if (!running) return;
+if (last) t += Math.min((now - last) / 1000, 0.05);
+last = now;
+paint();
+requestAnimationFrame(frame);
+}
+var f = {
+paint: paint,
+start: function () { if (reduce || running) return; running = true; last = 0; requestAnimationFrame(frame); },
+stop: function () { running = false; }
+};
+cv._fig = f;
+figs.push(f);
+paint();
+if (io) io.observe(cv); else f.start();
+}
 
-  /* Fig: thermalization vs. many-body localization vs. scars (schematic curves) */
-  figure('fig-therm', function (w) { return w < 480 ? [360, 240] : [640, 210]; }, 8.5, function (G, t, W, H) {
-    var ctx = G.ctx, narrow = W < 480;
-    var L = 46, R = W - (narrow ? 90 : 132), T = 16, B = H - 34;
-    var tMax = 9, run = 7.5, cyc = 10;
-    var tc = t % cyc, now = tMax * Math.min(tc / run, 1);
-    var alpha = Math.min(1, tc / 0.3, (cyc - tc) / 0.5);
-    function X(s) { return L + (R - L) * s / tMax; }
-    function Y(v) { return (T + B) / 2 - (B - T) / 2 * v; }
+/* Fig: thermalization vs. many-body localization vs. scars (schematic curves) */
+figure('fig-therm', function (w) { return w < 480 ? [360, 240] : [640, 210]; }, 8.5, function (G, t, W, H) {
+var ctx = G.ctx, narrow = W < 480;
+var L = 46, R = W - (narrow ? 90 : 132), T = 16, B = H - 34;
+var tMax = 9, run = 7.5, cyc = 10;
+var tc = t % cyc, now = tMax * Math.min(tc / run, 1);
+var alpha = Math.min(1, tc / 0.3, (cyc - tc) / 0.5);
+function X(s) { return L + (R - L) * s / tMax; }
+function Y(v) { return (T + B) / 2 - (B - T) / 2 * v; }
 
-    G.stroke(C.rule, 1);
-    ctx.beginPath(); ctx.moveTo(L, T); ctx.lineTo(L, B); ctx.lineTo(R, B); ctx.stroke();
-    G.stroke(C.rule, 1, 1, [4, 4]);
-    G.line(L, Y(0), R, Y(0));
-    G.text('1', L - 7, Y(1), { align: 'right', base: 'middle', size: 11 });
-    G.text('0', L - 7, Y(0), { align: 'right', base: 'middle', size: 11 });
-    G.text('−1', L - 7, Y(-1), { align: 'right', base: 'middle', size: 11 });
-    G.text('time', R, B + 22, { align: 'right', italic: true });
-    ctx.save();
-    ctx.translate(15, (T + B) / 2);
-    ctx.rotate(-Math.PI / 2);
-    G.text('imbalance', 0, 0, { align: 'center', base: 'middle', italic: true });
-    ctx.restore();
+G.stroke(C.rule, 1);
+ctx.beginPath(); ctx.moveTo(L, T); ctx.lineTo(L, B); ctx.lineTo(R, B); ctx.stroke();
+G.stroke(C.rule, 1, 1, [4, 4]);
+G.line(L, Y(0), R, Y(0));
+G.text('1', L - 7, Y(1), { align: 'right', base: 'middle', size: 11 });
+G.text('0', L - 7, Y(0), { align: 'right', base: 'middle', size: 11 });
+G.text('−1', L - 7, Y(-1), { align: 'right', base: 'middle', size: 11 });
+G.text('time', R, B + 22, { align: 'right', italic: true });
+ctx.save();
+ctx.translate(15, (T + B) / 2);
+ctx.rotate(-Math.PI / 2);
+G.text('imbalance', 0, 0, { align: 'center', base: 'middle', italic: true });
+ctx.restore();
 
-    var curves = [
-      [function (s) { return Math.exp(-s / 1.1) * Math.cos(2.4 * s) + 0.04 * Math.sin(5.3 * s) * Math.sin(1.7 * s) * (1 - Math.exp(-s)); },
-        C.muted, 'thermalizes'],
-      [function (s) { return 0.52 + 0.48 * Math.exp(-s / 0.9) * Math.cos(3.1 * s) + 0.03 * Math.sin(4.1 * s) * (1 - Math.exp(-s)); },
-        C.link, narrow ? 'MBL' : 'many-body localized'],
-      [function (s) { return Math.exp(-s / 16) * Math.cos(Math.PI * s); },
-        C.accent, narrow ? 'scars' : 'quantum scars']
-    ];
-    curves.forEach(function (c) {
-      var f = c[0];
-      G.stroke(c[1], 1.8, alpha);
-      ctx.beginPath();
-      ctx.moveTo(X(0), Y(f(0)));
-      for (var s = 0.03; s < now; s += 0.03) ctx.lineTo(X(s), Y(f(s)));
-      ctx.lineTo(X(now), Y(f(now)));
-      ctx.stroke();
-      G.dot(X(now), Y(f(now)), 3, c[1], alpha);
-      G.text(c[2], R + 10, Y(f(tMax)), { color: c[1], base: 'middle' });
-    });
-  });
+var curves = [
+[function (s) { return Math.exp(-s / 1.1) * Math.cos(2.4 * s) + 0.04 * Math.sin(5.3 * s) * Math.sin(1.7 * s) * (1 - Math.exp(-s)); },
+C.muted, 'thermalizes'],
+[function (s) { return 0.52 + 0.48 * Math.exp(-s / 0.9) * Math.cos(3.1 * s) + 0.03 * Math.sin(4.1 * s) * (1 - Math.exp(-s)); },
+C.link, narrow ? 'MBL' : 'many-body localized'],
+[function (s) { return Math.exp(-s / 16) * Math.cos(Math.PI * s); },
+C.accent, narrow ? 'scars' : 'quantum scars']
+];
+curves.forEach(function (c) {
+var f = c[0];
+G.stroke(c[1], 1.8, alpha);
+ctx.beginPath();
+ctx.moveTo(X(0), Y(f(0)));
+for (var s = 0.03; s < now; s += 0.03) ctx.lineTo(X(s), Y(f(s)));
+ctx.lineTo(X(now), Y(f(now)));
+ctx.stroke();
+G.dot(X(now), Y(f(now)), 3, c[1], alpha);
+G.text(c[2], R + 10, Y(f(tMax)), { color: c[1], base: 'middle' });
+});
+});
 
-  /* Fig: Floquet-driven spin on the Bloch sphere */
-  (function () {
-    var A = 1.6, HZ = 1.2, P = 2.45, BN = Math.hypot(A, HZ), TH = BN * P / 2;
-    var K1 = [A / BN, 0, HZ / BN], K2 = [-A / BN, 0, HZ / BN];
-    function rot(v, k, a) {
-      var c = Math.cos(a), s = Math.sin(a), d = (k[0] * v[0] + k[1] * v[1] + k[2] * v[2]) * (1 - c);
-      return [
-        v[0] * c + (k[1] * v[2] - k[2] * v[1]) * s + k[0] * d,
-        v[1] * c + (k[2] * v[0] - k[0] * v[2]) * s + k[1] * d,
-        v[2] * c + (k[0] * v[1] - k[1] * v[0]) * s + k[2] * d
-      ];
-    }
-    function floquet(v) { return rot(rot(v, K1, TH), K2, TH); }
-    // Floquet axis from the antisymmetric part of the one-period rotation matrix
-    var cols = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(floquet);
-    var ax = [cols[1][2] - cols[2][1], cols[2][0] - cols[0][2], cols[0][1] - cols[1][0]];
-    var an = Math.hypot(ax[0], ax[1], ax[2]);
-    ax = ax.map(function (v) { return v / an; });
+/* Fig: Floquet-driven spin on the Bloch sphere */
+(function () {
+var A = 1.6, HZ = 1.2, P = 2.45, BN = Math.hypot(A, HZ), TH = BN * P / 2;
+var K1 = [A / BN, 0, HZ / BN], K2 = [-A / BN, 0, HZ / BN];
+function rot(v, k, a) {
+var c = Math.cos(a), s = Math.sin(a), d = (k[0] * v[0] + k[1] * v[1] + k[2] * v[2]) * (1 - c);
+return [
+v[0] * c + (k[1] * v[2] - k[2] * v[1]) * s + k[0] * d,
+v[1] * c + (k[2] * v[0] - k[0] * v[2]) * s + k[1] * d,
+v[2] * c + (k[0] * v[1] - k[1] * v[0]) * s + k[2] * d
+];
+}
+function floquet(v) { return rot(rot(v, K1, TH), K2, TH); }
+// Floquet axis from the antisymmetric part of the one-period rotation matrix
+var cols = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(floquet);
+var ax = [cols[1][2] - cols[2][1], cols[2][0] - cols[0][2], cols[0][1] - cols[1][0]];
+var an = Math.hypot(ax[0], ax[1], ax[2]);
+ax = ax.map(function (v) { return v / an; });
 
-    var strobe = [[0, 0, 1]];
-    function at(n) {
-      while (strobe.length <= n) {
-        var w = floquet(strobe[strobe.length - 1]), m = Math.hypot(w[0], w[1], w[2]);
-        strobe.push([w[0] / m, w[1] / m, w[2] / m]);
-      }
-      return strobe[n];
-    }
-    function S(tau) {
-      var n = Math.floor(tau / P), ph = tau - n * P, v = at(n);
-      return ph < P / 2 ? rot(v, K1, BN * ph) : rot(rot(v, K1, TH), K2, BN * (ph - P / 2));
-    }
+var strobe = [[0, 0, 1]];
+function at(n) {
+while (strobe.length <= n) {
+var w = floquet(strobe[strobe.length - 1]), m = Math.hypot(w[0], w[1], w[2]);
+strobe.push([w[0] / m, w[1] / m, w[2] / m]);
+}
+return strobe[n];
+}
+function S(tau) {
+var n = Math.floor(tau / P), ph = tau - n * P, v = at(n);
+return ph < P / 2 ? rot(v, K1, BN * ph) : rot(rot(v, K1, TH), K2, BN * (ph - P / 2));
+}
 
-    var cp = Math.cos(0.75), sp = Math.sin(0.75), ca = Math.cos(0.38), sa = Math.sin(0.38);
-    var cx = 104, cy = 110, R = 78;
-    function pr(v) {
-      var x1 = v[0] * cp - v[1] * sp, y1 = v[0] * sp + v[1] * cp;
-      return [cx + R * x1, cy - R * (y1 * sa + v[2] * ca), -y1 * ca + v[2] * sa];
-    }
-    function scale(v, k) { return [v[0] * k, v[1] * k, v[2] * k]; }
+var cp = Math.cos(0.75), sp = Math.sin(0.75), ca = Math.cos(0.38), sa = Math.sin(0.38);
+var cx = 104, cy = 110, R = 78;
+function pr(v) {
+var x1 = v[0] * cp - v[1] * sp, y1 = v[0] * sp + v[1] * cp;
+return [cx + R * x1, cy - R * (y1 * sa + v[2] * ca), -y1 * ca + v[2] * sa];
+}
+function scale(v, k) { return [v[0] * k, v[1] * k, v[2] * k]; }
 
-    figure('fig-floquet', function () { return [320, 210]; }, 60, function (G, t) {
-      var ctx = G.ctx, tau = t * 0.9, i, p;
+figure('fig-floquet', function () { return [320, 210]; }, 60, function (G, t) {
+var ctx = G.ctx, tau = t * 0.9, i, p;
 
-      G.stroke(C.rule, 1);
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
-      [false, true].forEach(function (front) {
-        G.stroke(C.rule, 1, 1, front ? null : [3, 4]);
-        ctx.beginPath();
-        var pen = false;
-        for (var k = 0; k <= 96; k++) {
-          var q = pr([Math.cos(k / 96 * TAU), Math.sin(k / 96 * TAU), 0]);
-          if ((q[2] >= 0) === front) {
-            if (pen) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]);
-            pen = true;
-          } else pen = false;
-        }
-        ctx.stroke();
-      });
-      var north = pr([0, 0, 1]), south = pr([0, 0, -1]);
-      G.stroke(C.rule, 1, 1, [2, 3]);
-      G.line(south[0], south[1], north[0], north[1]);
-      G.text('|↑⟩', north[0], north[1] - 6, { align: 'center', size: 11 });
-      G.text('|↓⟩', south[0], south[1] + 16, { align: 'center', size: 11 });
+G.stroke(C.rule, 1);
+ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+[false, true].forEach(function (front) {
+G.stroke(C.rule, 1, 1, front ? null : [3, 4]);
+ctx.beginPath();
+var pen = false;
+for (var k = 0; k <= 96; k++) {
+var q = pr([Math.cos(k / 96 * TAU), Math.sin(k / 96 * TAU), 0]);
+if ((q[2] >= 0) === front) {
+if (pen) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]);
+pen = true;
+} else pen = false;
+}
+ctx.stroke();
+});
+var north = pr([0, 0, 1]), south = pr([0, 0, -1]);
+G.stroke(C.rule, 1, 1, [2, 3]);
+G.line(south[0], south[1], north[0], north[1]);
+G.text('|↑⟩', north[0], north[1] - 6, { align: 'center', size: 11 });
+G.text('|↓⟩', south[0], south[1] + 16, { align: 'center', size: 11 });
 
-      // Floquet axis
-      var a1 = pr(scale(ax, 1.18)), a2 = pr(scale(ax, -1.18));
-      G.stroke(C.accent, 1, 0.75, [5, 4]);
-      G.line(a2[0], a2[1], a1[0], a1[1]);
+// Floquet axis
+var a1 = pr(scale(ax, 1.18)), a2 = pr(scale(ax, -1.18));
+G.stroke(C.accent, 1, 0.75, [5, 4]);
+G.line(a2[0], a2[1], a1[0], a1[1]);
 
-      // Field direction during the current half period
-      var Bdir = (tau % P) < P / 2 ? K1 : K2, bp = pr(scale(Bdir, 0.5));
-      G.stroke(C.muted, 1.2, 0.8);
-      G.line(cx, cy, bp[0], bp[1]);
-      var bl = pr(scale(Bdir, 0.64));
-      G.text('B', bl[0], bl[1], { align: 'center', base: 'middle', italic: true, size: 11 });
+// Field direction during the current half period
+var Bdir = (tau % P) < P / 2 ? K1 : K2, bp = pr(scale(Bdir, 0.5));
+G.stroke(C.muted, 1.2, 0.8);
+G.line(cx, cy, bp[0], bp[1]);
+var bl = pr(scale(Bdir, 0.64));
+G.text('B', bl[0], bl[1], { align: 'center', base: 'middle', italic: true, size: 11 });
 
-      // Trail over the last 1.6 periods, fainter on the far side of the sphere
-      var N = 220, span = P * 1.6, prev = pr(S(Math.max(0, tau - span)));
-      for (i = 1; i <= N; i++) {
-        p = pr(S(Math.max(0, tau - span + span * i / N)));
-        G.stroke(C.link, 1.5, (i / N) * (p[2] >= 0 ? 0.9 : 0.3));
-        G.line(prev[0], prev[1], p[0], p[1]);
-        prev = p;
-      }
+// Trail over the last 1.6 periods, fainter on the far side of the sphere
+var N = 220, span = P * 1.6, prev = pr(S(Math.max(0, tau - span)));
+for (i = 1; i <= N; i++) {
+p = pr(S(Math.max(0, tau - span + span * i / N)));
+G.stroke(C.link, 1.5, (i / N) * (p[2] >= 0 ? 0.9 : 0.3));
+G.line(prev[0], prev[1], p[0], p[1]);
+prev = p;
+}
 
-      // Stroboscopic points
-      var nNow = Math.floor(tau / P);
-      for (i = Math.max(0, nNow - 45); i <= nNow; i++) {
-        p = pr(at(i));
-        G.dot(p[0], p[1], i === nNow ? 3.4 : 2.3, C.accent, p[2] >= 0 ? 1 : 0.4);
-      }
+// Stroboscopic points
+var nNow = Math.floor(tau / P);
+for (i = Math.max(0, nNow - 45); i <= nNow; i++) {
+p = pr(at(i));
+G.dot(p[0], p[1], i === nNow ? 3.4 : 2.3, C.accent, p[2] >= 0 ? 1 : 0.4);
+}
 
-      p = pr(S(tau));
-      G.stroke(C.text, 1.6);
-      G.line(cx, cy, p[0], p[1]);
-      G.dot(p[0], p[1], 3.6, C.link);
+p = pr(S(tau));
+G.stroke(C.text, 1.6);
+G.line(cx, cy, p[0], p[1]);
+G.dot(p[0], p[1], 3.6, C.link);
 
-      // Drive h_x(t) with the sampling times
-      var xl = 206, xr = 306, xn = 282, k = (xn - xl) / (1.6 * P), yc = 112, amp = 20;
-      function hx(tt) { return ((tt % P) + P) % P < P / 2 ? 1 : -1; }
-      G.text('drive', xl, yc - amp - 14, { italic: true, size: 11 });
-      G.stroke(C.rule, 1);
-      G.line(xl, yc, xr, yc);
-      G.stroke(C.muted, 1.4);
-      ctx.beginPath();
-      for (var x = xl; x <= xr; x += 0.5) {
-        var y = yc - amp * hx(tau + (x - xn) / k);
-        if (x === xl) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-      for (i = Math.floor((tau - (xn - xl) / k) / P); i * P <= tau + (xr - xn) / k; i++) {
-        var sx = xn + (i * P - tau) * k;
-        if (sx >= xl && sx <= xr) G.dot(sx, yc, 2.6, C.accent);
-      }
-      G.stroke(C.text, 1, 0.45, [2, 3]);
-      G.line(xn, yc - amp - 6, xn, yc + amp + 6);
-      G.text('t', xr, yc + amp + 18, { align: 'right', italic: true, size: 11 });
-    });
-  })();
+// Drive h_x(t) with the sampling times
+var xl = 206, xr = 306, xn = 282, k = (xn - xl) / (1.6 * P), yc = 112, amp = 20;
+function hx(tt) { return ((tt % P) + P) % P < P / 2 ? 1 : -1; }
+G.text('drive', xl, yc - amp - 14, { italic: true, size: 11 });
+G.stroke(C.rule, 1);
+G.line(xl, yc, xr, yc);
+G.stroke(C.muted, 1.4);
+ctx.beginPath();
+for (var x = xl; x <= xr; x += 0.5) {
+var y = yc - amp * hx(tau + (x - xn) / k);
+if (x === xl) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+}
+ctx.stroke();
+for (i = Math.floor((tau - (xn - xl) / k) / P); i * P <= tau + (xr - xn) / k; i++) {
+var sx = xn + (i * P - tau) * k;
+if (sx >= xl && sx <= xr) G.dot(sx, yc, 2.6, C.accent);
+}
+G.stroke(C.text, 1, 0.45, [2, 3]);
+G.line(xn, yc - amp - 6, xn, yc + amp + 6);
+G.text('t', xr, yc + amp + 18, { align: 'right', italic: true, size: 11 });
+});
+})();
 
-  /* Fig: discrete time crystal */
-  figure('fig-dtc', function () { return [320, 210]; }, 1.5 * 17.5, function (G, t) {
-    var ctx = G.ctx, P = 1.5, NS = 10, NM = 16, cyc = 20, pw = 0.3;
-    var tt = t % (cyc * P), n = Math.floor(tt / P), ph = (tt - n * P) / P;
-    var pulse = ph < pw ? ease(ph / pw) : 1;
-    function jit(i, m) { return m % cyc === 0 ? 0 : (rng(m * 131 + i * 17 + 5)() - 0.5) * 0.35; }
+/* Fig: discrete time crystal */
+figure('fig-dtc', function () { return [320, 210]; }, 1.5 * 17.5, function (G, t) {
+var ctx = G.ctx, P = 1.5, NS = 10, NM = 16, cyc = 20, pw = 0.3;
+var tt = t % (cyc * P), n = Math.floor(tt / P), ph = (tt - n * P) / P;
+var pulse = ph < pw ? ease(ph / pw) : 1;
+function jit(i, m) { return m % cyc === 0 ? 0 : (rng(m * 131 + i * 17 + 5)() - 0.5) * 0.35; }
 
-    // Chain
-    var y0 = 60, x0 = 34, dx = 28, i;
-    G.stroke(C.rule, 1);
-    G.line(x0 - 12, y0, x0 + dx * (NS - 1) + 12, y0);
-    if (ph < pw) G.text('π(1−ε) pulse', 160, 22, { align: 'center', color: C.accent, alpha: Math.sin(Math.PI * ph / pw), italic: true });
-    for (i = 0; i < NS; i++) {
-      var ja = jit(i, n), jb = jit(i, n + 1);
-      G.arrow(x0 + dx * i, y0, Math.PI * (n + pulse) + ja + (jb - ja) * pulse, 30, C.text, 1.7);
-      G.dot(x0 + dx * i, y0, 2.2, C.text);
-    }
+// Chain
+var y0 = 60, x0 = 34, dx = 28, i;
+G.stroke(C.rule, 1);
+G.line(x0 - 12, y0, x0 + dx * (NS - 1) + 12, y0);
+if (ph < pw) G.text('π(1−ε) pulse', 160, 22, { align: 'center', color: C.accent, alpha: Math.sin(Math.PI * ph / pw), italic: true });
+for (i = 0; i < NS; i++) {
+var ja = jit(i, n), jb = jit(i, n + 1);
+G.arrow(x0 + dx * i, y0, Math.PI * (n + pulse) + ja + (jb - ja) * pulse, 30, C.text, 1.7);
+G.dot(x0 + dx * i, y0, 2.2, C.text);
+}
 
-    // Stroboscopic magnetization
-    var L = 34, R = 300, T = 108, B = 186, yc = (T + B) / 2, amp = (B - T) / 2;
-    function X(m) { return L + (R - L) * m / NM; }
-    function Y(v) { return yc - amp * v; }
-    var done = Math.min(n + (ph >= pw ? 1 : 0), NM);
-    var fade = clamp01((cyc - tt / P) / 2);
-    G.stroke(C.rule, 1, 1, [3, 4]);
-    G.line(L, yc, R, yc);
-    G.stroke(C.rule, 1);
-    G.line(L, T, L, B);
-    ctx.save();
-    ctx.translate(14, yc);
-    ctx.rotate(-Math.PI / 2);
-    G.text('magnetization', 0, 0, { align: 'center', base: 'middle', italic: true, size: 11 });
-    ctx.restore();
-    G.text('periods', R, B + 18, { align: 'right', italic: true, size: 11 });
+// Stroboscopic magnetization
+var L = 34, R = 300, T = 108, B = 186, yc = (T + B) / 2, amp = (B - T) / 2;
+function X(m) { return L + (R - L) * m / NM; }
+function Y(v) { return yc - amp * v; }
+var done = Math.min(n + (ph >= pw ? 1 : 0), NM);
+var fade = clamp01((cyc - tt / P) / 2);
+G.stroke(C.rule, 1, 1, [3, 4]);
+G.line(L, yc, R, yc);
+G.stroke(C.rule, 1);
+G.line(L, T, L, B);
+ctx.save();
+ctx.translate(14, yc);
+ctx.rotate(-Math.PI / 2);
+G.text('magnetization', 0, 0, { align: 'center', base: 'middle', italic: true, size: 11 });
+ctx.restore();
+G.text('periods', R, B + 18, { align: 'right', italic: true, size: 11 });
 
-    var w2 = G.width('non-interacting', 11), w1 = G.width('interacting', 11), lx = R - w2;
-    G.text('non-interacting', lx, T - 10, { size: 11, base: 'middle' });
-    G.ring(lx - 8, T - 10, 2.6, C.muted, 1.3);
-    lx -= 22 + w1;
-    G.text('interacting', lx, T - 10, { size: 11, base: 'middle', color: C.link });
-    G.dot(lx - 8, T - 10, 2.8, C.link);
+var w2 = G.width('non-interacting', 11), w1 = G.width('interacting', 11), lx = R - w2;
+G.text('non-interacting', lx, T - 10, { size: 11, base: 'middle' });
+G.ring(lx - 8, T - 10, 2.6, C.muted, 1.3);
+lx -= 22 + w1;
+G.text('interacting', lx, T - 10, { size: 11, base: 'middle', color: C.link });
+G.dot(lx - 8, T - 10, 2.8, C.link);
 
-    var series = [
-      [function (m) { return Math.pow(-1, m) * Math.cos(Math.PI * m / NM); }, C.muted, true],
-      [function (m) { return Math.pow(-1, m) * (0.9 + 0.06 * (rng(m * 7 + 3)() - 0.5)); }, C.link, false]
-    ];
-    series.forEach(function (sr) {
-      var f = sr[0], m;
-      G.stroke(sr[1], 1, 0.5 * fade, sr[2] ? [2, 3] : null);
-      ctx.beginPath();
-      for (m = 0; m <= done; m++) { if (m) ctx.lineTo(X(m), Y(f(m))); else ctx.moveTo(X(m), Y(f(m))); }
-      ctx.stroke();
-      for (m = 0; m <= done; m++) {
-        if (sr[2]) G.ring(X(m), Y(f(m)), 2.6, sr[1], 1.3, fade);
-        else G.dot(X(m), Y(f(m)), 2.8, sr[1], fade);
-      }
-    });
-  });
+var series = [
+[function (m) { return Math.pow(-1, m) * Math.cos(Math.PI * m / NM); }, C.muted, true],
+[function (m) { return Math.pow(-1, m) * (0.9 + 0.06 * (rng(m * 7 + 3)() - 0.5)); }, C.link, false]
+];
+series.forEach(function (sr) {
+var f = sr[0], m;
+G.stroke(sr[1], 1, 0.5 * fade, sr[2] ? [2, 3] : null);
+ctx.beginPath();
+for (m = 0; m <= done; m++) { if (m) ctx.lineTo(X(m), Y(f(m))); else ctx.moveTo(X(m), Y(f(m))); }
+ctx.stroke();
+for (m = 0; m <= done; m++) {
+if (sr[2]) G.ring(X(m), Y(f(m)), 2.6, sr[1], 1.3, fade);
+else G.dot(X(m), Y(f(m)), 2.8, sr[1], fade);
+}
+});
+});
 
-  /* Fig: kicked spin chain -> quantum circuit -> measured signal */
-  figure('fig-qc', function (w) { return w < 560 ? [480, 600] : [860, 270]; }, 1.6 * 13.5, function (G, t, W) {
-    var ctx = G.ctx, wide = W > 700;
-    var P = 1.6, NQ = 6, NMAX = 12, cyc = 15;
-    var tt = t % (cyc * P), n = Math.floor(tt / P), ph = (tt - n * P) / P;
-    var running = n < NMAX;
-    var k = running ? n + (ph >= 0.85 ? 1 : 0) : NMAX;        // completed periods
-    var fade = clamp01((cyc - tt / P) / 1.5);
-    var spinAng = Math.PI * ((running ? n : NMAX) + (running ? ease(clamp01((ph - 0.08) / 0.22)) : 0));
+/* Fig: kicked spin chain -> quantum circuit -> measured signal */
+figure('fig-qc', function (w) { return w < 560 ? [480, 600] : [860, 270]; }, 1.6 * 13.5, function (G, t, W) {
+var ctx = G.ctx, wide = W > 700;
+var P = 1.6, NQ = 6, NMAX = 12, cyc = 15;
+var tt = t % (cyc * P), n = Math.floor(tt / P), ph = (tt - n * P) / P;
+var running = n < NMAX;
+var k = running ? n + (ph >= 0.85 ? 1 : 0) : NMAX; // completed periods
+var fade = clamp01((cyc - tt / P) / 1.5);
+var spinAng = Math.PI * ((running ? n : NMAX) + (running ? ease(clamp01((ph - 0.08) / 0.22)) : 0));
 
-    function arrowTo(x1, y1, x2, y2, label, lx, ly) {
-      var a = Math.atan2(y2 - y1, x2 - x1), hs = 6;
-      G.stroke(C.muted, 1.3);
-      G.line(x1, y1, x2, y2);
-      ctx.beginPath();
-      ctx.moveTo(x2 - hs * Math.cos(a - 0.45), y2 - hs * Math.sin(a - 0.45));
-      ctx.lineTo(x2, y2);
-      ctx.lineTo(x2 - hs * Math.cos(a + 0.45), y2 - hs * Math.sin(a + 0.45));
-      ctx.stroke();
-      G.text(label, lx, ly, { align: 'center', size: 11, italic: true });
-    }
+function arrowTo(x1, y1, x2, y2, label, lx, ly) {
+var a = Math.atan2(y2 - y1, x2 - x1), hs = 6;
+G.stroke(C.muted, 1.3);
+G.line(x1, y1, x2, y2);
+ctx.beginPath();
+ctx.moveTo(x2 - hs * Math.cos(a - 0.45), y2 - hs * Math.sin(a - 0.45));
+ctx.lineTo(x2, y2);
+ctx.lineTo(x2 - hs * Math.cos(a + 0.45), y2 - hs * Math.sin(a + 0.45));
+ctx.stroke();
+G.text(label, lx, ly, { align: 'center', size: 11, italic: true });
+}
 
-    function chain(cx, cy) {
-      var x0 = cx - 75, i, z;
-      G.text('spin chain', cx, cy - 46, { align: 'center', italic: true });
-      for (i = 0; i < NQ - 1; i++) {                          // springs: Ising couplings
-        var xa = x0 + 30 * i + 7, xb = x0 + 30 * (i + 1) - 7;
-        G.stroke(C.muted, 1);
-        ctx.beginPath();
-        ctx.moveTo(xa, cy);
-        for (z = 1; z <= 5; z++) ctx.lineTo(xa + (xb - xa) * z / 6, cy + (z % 2 ? -3 : 3));
-        ctx.lineTo(xb, cy);
-        ctx.stroke();
-      }
-      for (i = 0; i < NQ; i++) {
-        G.arrow(x0 + 30 * i, cy, spinAng, 28, C.text, 1.7);
-        G.dot(x0 + 30 * i, cy, 2.2, C.text);
-      }
-      G.text('Ising coupling J', cx, cy + 42, { align: 'center', size: 11 });
-      G.text('π(1−ε) kick every period T', cx, cy + 58, { align: 'center', size: 11 });
-    }
+function chain(cx, cy) {
+var x0 = cx - 75, i, z;
+G.text('spin chain', cx, cy - 46, { align: 'center', italic: true });
+for (i = 0; i < NQ - 1; i++) { // springs: Ising couplings
+var xa = x0 + 30 * i + 7, xb = x0 + 30 * (i + 1) - 7;
+G.stroke(C.muted, 1);
+ctx.beginPath();
+ctx.moveTo(xa, cy);
+for (z = 1; z <= 5; z++) ctx.lineTo(xa + (xb - xa) * z / 6, cy + (z % 2 ? -3 : 3));
+ctx.lineTo(xb, cy);
+ctx.stroke();
+}
+for (i = 0; i < NQ; i++) {
+G.arrow(x0 + 30 * i, cy, spinAng, 28, C.text, 1.7);
+G.dot(x0 + 30 * i, cy, 2.2, C.text);
+}
+G.text('Ising coupling J', cx, cy + 42, { align: 'center', size: 11 });
+G.text('π(1−ε) kick every period T', cx, cy + 58, { align: 'center', size: 11 });
+}
 
-    function circuit(bx, by) {
-      var i, y;
-      function wy(q) { return by + 32 + 28 * q; }
-      var xs = bx + 30, mx = bx + 340, lx0 = bx + 62, lx1 = bx + 252;
-      var cols = [bx + 92, bx + 152, bx + 212];
-      var cur = lx0 + (lx1 - lx0) * clamp01(ph / 0.8), sweeping = running && ph < 0.8;
+function circuit(bx, by) {
+var i, y;
+function wy(q) { return by + 32 + 28 * q; }
+var xs = bx + 30, mx = bx + 340, lx0 = bx + 62, lx1 = bx + 252;
+var cols = [bx + 92, bx + 152, bx + 212];
+var cur = lx0 + (lx1 - lx0) * clamp01(ph / 0.8), sweeping = running && ph < 0.8;
 
-      for (i = 0; i < NQ; i++) {
-        G.stroke(C.muted, 1);
-        G.line(xs, wy(i), mx - 12, wy(i));
-        G.text('q' + (i + 1), bx + 2, wy(i), { base: 'middle', size: 11, italic: true });
-      }
-      G.stroke(C.muted, 1, 0.8, [4, 3]);
-      ctx.strokeRect(lx0, wy(0) - 20, lx1 - lx0, wy(NQ - 1) - wy(0) + 40);
-      G.text('one drive period', (lx0 + lx1) / 2, wy(0) - 26, { align: 'center', size: 11, italic: true });
-      G.text('kick', cols[0], wy(NQ - 1) + 34, { align: 'center', size: 11 });
-      G.text('interactions', (cols[1] + cols[2]) / 2, wy(NQ - 1) + 34, { align: 'center', size: 11 });
+for (i = 0; i < NQ; i++) {
+G.stroke(C.muted, 1);
+G.line(xs, wy(i), mx - 12, wy(i));
+G.text('q' + (i + 1), bx + 2, wy(i), { base: 'middle', size: 11, italic: true });
+}
+G.stroke(C.muted, 1, 0.8, [4, 3]);
+ctx.strokeRect(lx0, wy(0) - 20, lx1 - lx0, wy(NQ - 1) - wy(0) + 40);
+G.text('one drive period', (lx0 + lx1) / 2, wy(0) - 26, { align: 'center', size: 11, italic: true });
+G.text('kick', cols[0], wy(NQ - 1) + 34, { align: 'center', size: 11 });
+G.text('interactions', (cols[1] + cols[2]) / 2, wy(NQ - 1) + 34, { align: 'center', size: 11 });
 
-      function gate(x, q0, q1, label) {
-        var lit = sweeping && Math.abs(cur - x) < 13, y0 = wy(q0) - 10, y1 = wy(q1) + 10;
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = lit ? C.accent : C.panel;
-        ctx.fillRect(x - 12, y0, 24, y1 - y0);
-        G.stroke(lit ? C.accent : C.text, 1.2);
-        ctx.strokeRect(x - 12, y0, 24, y1 - y0);
-        G.text(label, x, (y0 + y1) / 2, { align: 'center', base: 'middle', size: 10, color: lit ? C.panel : C.text });
-      }
-      for (i = 0; i < NQ; i++) gate(cols[0], i, i, 'Rx');
-      for (i = 0; i + 1 < NQ; i += 2) gate(cols[1], i, i + 1, 'ZZ');
-      for (i = 1; i + 1 < NQ; i += 2) gate(cols[2], i, i + 1, 'ZZ');
-      if (sweeping) {
-        G.stroke(C.accent, 1.5, 0.8);
-        G.line(cur, wy(0) - 18, cur, wy(NQ - 1) + 18);
-      }
+function gate(x, q0, q1, label) {
+var lit = sweeping && Math.abs(cur - x) < 13, y0 = wy(q0) - 10, y1 = wy(q1) + 10;
+ctx.globalAlpha = 1;
+ctx.fillStyle = lit ? C.accent : C.panel;
+ctx.fillRect(x - 12, y0, 24, y1 - y0);
+G.stroke(lit ? C.accent : C.text, 1.2);
+ctx.strokeRect(x - 12, y0, 24, y1 - y0);
+G.text(label, x, (y0 + y1) / 2, { align: 'center', base: 'middle', size: 10, color: lit ? C.panel : C.text });
+}
+for (i = 0; i < NQ; i++) gate(cols[0], i, i, 'Rx');
+for (i = 0; i + 1 < NQ; i += 2) gate(cols[1], i, i + 1, 'ZZ');
+for (i = 1; i + 1 < NQ; i += 2) gate(cols[2], i, i + 1, 'ZZ');
+if (sweeping) {
+G.stroke(C.accent, 1.5, 0.8);
+G.line(cur, wy(0) - 18, cur, wy(NQ - 1) + 18);
+}
 
-      var cn = (lx1 + mx - 12) / 2, mid = (wy(2) + wy(3)) / 2;
-      G.text('× n', cn, mid - 9, { align: 'center', base: 'middle', size: 15, color: C.text });
-      G.text('n = ' + k, cn, mid + 12, { align: 'center', base: 'middle', size: 11, color: C.accent });
+var cn = (lx1 + mx - 12) / 2, mid = (wy(2) + wy(3)) / 2;
+G.text('× n', cn, mid - 9, { align: 'center', base: 'middle', size: 15, color: C.text });
+G.text('n = ' + k, cn, mid + 12, { align: 'center', base: 'middle', size: 11, color: C.accent });
 
-      var reading = running && ph >= 0.8;
-      for (i = 0; i < NQ; i++) {
-        y = wy(i);
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = C.panel;
-        ctx.fillRect(mx - 12, y - 10, 24, 20);
-        G.stroke(reading ? C.accent : C.text, 1.2);
-        ctx.strokeRect(mx - 12, y - 10, 24, 20);
-        ctx.beginPath(); ctx.arc(mx, y + 5, 7, Math.PI, 2 * Math.PI); ctx.stroke();
-        G.line(mx, y + 5, mx + 5, y - 4);
-      }
-    }
+var reading = running && ph >= 0.8;
+for (i = 0; i < NQ; i++) {
+y = wy(i);
+ctx.globalAlpha = 1;
+ctx.fillStyle = C.panel;
+ctx.fillRect(mx - 12, y - 10, 24, 20);
+G.stroke(reading ? C.accent : C.text, 1.2);
+ctx.strokeRect(mx - 12, y - 10, 24, 20);
+ctx.beginPath(); ctx.arc(mx, y + 5, 7, Math.PI, 2 * Math.PI); ctx.stroke();
+G.line(mx, y + 5, mx + 5, y - 4);
+}
+}
 
-    function plot(L, R, T, B) {
-      var yc = (T + B) / 2, amp = (B - T) / 2, m, s;
-      function X(v) { return L + (R - L) * v / NMAX; }
-      function Y(v) { return yc - amp * v; }
-      function env(v) { return 0.95 * Math.exp(-v / 16); }
-      function val(v) { return Math.pow(-1, v) * (env(v) + 0.03 * (rng(v * 13 + 7)() - 0.5)); }
-      G.text('measured magnetization', (L + R) / 2, T - 12, { align: 'center', italic: true });
-      G.stroke(C.rule, 1, 1, [3, 4]);
-      G.line(L, yc, R, yc);
-      G.stroke(C.rule, 1);
-      G.line(L, T, L, B);
-      G.text('1', L - 6, Y(1), { align: 'right', base: 'middle', size: 10 });
-      G.text('−1', L - 6, Y(-1), { align: 'right', base: 'middle', size: 10 });
-      G.text('periods n', R, B + 16, { align: 'right', italic: true, size: 11 });
-      [1, -1].forEach(function (sg) {                          // decay from hardware noise
-        G.stroke(C.muted, 1, 0.45, [2, 3]);
-        ctx.beginPath();
-        for (s = 0; s <= NMAX; s += 0.25) { if (s) ctx.lineTo(X(s), Y(sg * env(s))); else ctx.moveTo(X(s), Y(sg * env(s))); }
-        ctx.stroke();
-      });
-      G.stroke(C.link, 1, 0.5 * fade);
-      ctx.beginPath();
-      for (m = 0; m <= k; m++) { if (m) ctx.lineTo(X(m), Y(val(m))); else ctx.moveTo(X(m), Y(val(m))); }
-      ctx.stroke();
-      for (m = 0; m <= k; m++) G.dot(X(m), Y(val(m)), 2.8, C.link, fade);
-    }
+function plot(L, R, T, B) {
+var yc = (T + B) / 2, amp = (B - T) / 2, m, s;
+function X(v) { return L + (R - L) * v / NMAX; }
+function Y(v) { return yc - amp * v; }
+function env(v) { return 0.95 * Math.exp(-v / 16); }
+function val(v) { return Math.pow(-1, v) * (env(v) + 0.03 * (rng(v * 13 + 7)() - 0.5)); }
+G.text('measured magnetization', (L + R) / 2, T - 12, { align: 'center', italic: true });
+G.stroke(C.rule, 1, 1, [3, 4]);
+G.line(L, yc, R, yc);
+G.stroke(C.rule, 1);
+G.line(L, T, L, B);
+G.text('1', L - 6, Y(1), { align: 'right', base: 'middle', size: 10 });
+G.text('−1', L - 6, Y(-1), { align: 'right', base: 'middle', size: 10 });
+G.text('periods n', R, B + 16, { align: 'right', italic: true, size: 11 });
+[1, -1].forEach(function (sg) { // decay from hardware noise
+G.stroke(C.muted, 1, 0.45, [2, 3]);
+ctx.beginPath();
+for (s = 0; s <= NMAX; s += 0.25) { if (s) ctx.lineTo(X(s), Y(sg * env(s))); else ctx.moveTo(X(s), Y(sg * env(s))); }
+ctx.stroke();
+});
+G.stroke(C.link, 1, 0.5 * fade);
+ctx.beginPath();
+for (m = 0; m <= k; m++) { if (m) ctx.lineTo(X(m), Y(val(m))); else ctx.moveTo(X(m), Y(val(m))); }
+ctx.stroke();
+for (m = 0; m <= k; m++) G.dot(X(m), Y(val(m)), 2.8, C.link, fade);
+}
 
-    if (wide) {
-      chain(100, 140);
-      arrowTo(190, 140, 222, 140, 'qubits', 206, 130);
-      circuit(228, 38);
-      arrowTo(594, 140, 626, 140, 'readout', 610, 130);
-      plot(664, 845, 62, 222);
-    } else {
-      chain(240, 78);
-      arrowTo(240, 150, 240, 178, 'qubits', 272, 168);
-      circuit(64, 196);
-      arrowTo(240, 414, 240, 442, 'readout', 278, 432);
-      plot(70, 440, 476, 576);
-    }
-  });
+if (wide) {
+chain(100, 140);
+arrowTo(190, 140, 222, 140, 'qubits', 206, 130);
+circuit(228, 38);
+arrowTo(594, 140, 626, 140, 'readout', 610, 130);
+plot(664, 845, 62, 222);
+} else {
+chain(240, 78);
+arrowTo(240, 150, 240, 178, 'qubits', 272, 168);
+circuit(64, 196);
+arrowTo(240, 414, 240, 442, 'readout', 278, 432);
+plot(70, 440, 476, 576);
+}
+});
 
-  /* Fig: Ramsey sensing with independent vs. entangled probes */
-  figure('fig-sense', function () { return [320, 210]; }, 1.92, function (G, t) {
-    var ctx = G.ctx, cyc = 4, run = 3.2, N = 4;
-    var tc = t % cyc, prog = Math.min(tc / run, 1), sweeping = tc < run;
-    var fade = Math.min(1, tc / 0.25, (cyc - tc) / 0.4);
-    var wy = 40, x0 = 16, x1 = 300, g1 = 46, g2 = 228, mx = 286;
-    var cur = x0 + (x1 - x0) * prog;
-    var phi = 1.25 * Math.PI * clamp01((cur - (g1 + 16)) / ((g2 - 16) - (g1 + 16)));
+/* Fig: Ramsey sensing with independent vs. entangled probes */
+figure('fig-sense', function () { return [320, 210]; }, 1.92, function (G, t) {
+var ctx = G.ctx, cyc = 4, run = 3.2, N = 4;
+var tc = t % cyc, prog = Math.min(tc / run, 1), sweeping = tc < run;
+var fade = Math.min(1, tc / 0.25, (cyc - tc) / 0.4);
+var wy = 40, x0 = 16, x1 = 300, g1 = 46, g2 = 228, mx = 286;
+var cur = x0 + (x1 - x0) * prog;
+var phi = 1.25 * Math.PI * clamp01((cur - (g1 + 16)) / ((g2 - 16) - (g1 + 16)));
 
-    // Ramsey sequence: pi/2 - free evolution in the field - pi/2 - measure
-    G.stroke(C.muted, 1);
-    G.line(x0, wy, mx - 12, wy);
-    G.text('free evolution: φ = ωt', (g1 + g2) / 2, wy - 12, { align: 'center', size: 11, italic: true });
-    [g1, g2].forEach(function (gx) {
-      var lit = sweeping && Math.abs(cur - gx) < 16;
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = lit ? C.accent : C.panel;
-      ctx.fillRect(gx - 16, wy - 11, 32, 22);
-      G.stroke(lit ? C.accent : C.text, 1.2);
-      ctx.strokeRect(gx - 16, wy - 11, 32, 22);
-      G.text('π/2', gx, wy, { align: 'center', base: 'middle', size: 10, color: lit ? C.panel : C.text });
-    });
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = C.panel;
-    ctx.fillRect(mx - 12, wy - 10, 24, 20);
-    G.stroke(sweeping && cur > mx - 14 ? C.accent : C.text, 1.2);
-    ctx.strokeRect(mx - 12, wy - 10, 24, 20);
-    ctx.beginPath(); ctx.arc(mx, wy + 5, 7, Math.PI, 2 * Math.PI); ctx.stroke();
-    G.line(mx, wy + 5, mx + 5, wy - 4);
-    if (sweeping) {
-      G.stroke(C.accent, 1.5, 0.8);
-      G.line(cur, wy - 16, cur, wy + 16);
-    }
+// Ramsey sequence: pi/2 - free evolution in the field - pi/2 - measure
+G.stroke(C.muted, 1);
+G.line(x0, wy, mx - 12, wy);
+G.text('free evolution: φ = ωt', (g1 + g2) / 2, wy - 12, { align: 'center', size: 11, italic: true });
+[g1, g2].forEach(function (gx) {
+var lit = sweeping && Math.abs(cur - gx) < 16;
+ctx.globalAlpha = 1;
+ctx.fillStyle = lit ? C.accent : C.panel;
+ctx.fillRect(gx - 16, wy - 11, 32, 22);
+G.stroke(lit ? C.accent : C.text, 1.2);
+ctx.strokeRect(gx - 16, wy - 11, 32, 22);
+G.text('π/2', gx, wy, { align: 'center', base: 'middle', size: 10, color: lit ? C.panel : C.text });
+});
+ctx.globalAlpha = 1;
+ctx.fillStyle = C.panel;
+ctx.fillRect(mx - 12, wy - 10, 24, 20);
+G.stroke(sweeping && cur > mx - 14 ? C.accent : C.text, 1.2);
+ctx.strokeRect(mx - 12, wy - 10, 24, 20);
+ctx.beginPath(); ctx.arc(mx, wy + 5, 7, Math.PI, 2 * Math.PI); ctx.stroke();
+G.line(mx, wy + 5, mx + 5, wy - 4);
+if (sweeping) {
+G.stroke(C.accent, 1.5, 0.8);
+G.line(cur, wy - 16, cur, wy + 16);
+}
 
-    // Phase dial: one spin turns by phi, an N-spin GHZ state by N phi
-    var dx = 66, dy = 128, r = 34;
-    G.text('phase', dx, dy - r - 10, { align: 'center', size: 11, italic: true });
-    G.stroke(C.rule, 1);
-    ctx.beginPath(); ctx.arc(dx, dy, r, 0, TAU); ctx.stroke();
-    G.stroke(C.rule, 1, 1, [2, 3]);
-    G.line(dx - r, dy, dx + r, dy);
-    G.line(dx, dy - r, dx, dy + r);
-    function phasor(a, col, w) {
-      var tx = dx + (r - 3) * Math.cos(a), ty = dy - (r - 3) * Math.sin(a), hs = 6;
-      G.stroke(col, w, fade);
-      G.line(dx, dy, tx, ty);
-      ctx.beginPath();
-      ctx.moveTo(tx - hs * Math.cos(a - 0.45), ty + hs * Math.sin(a - 0.45));
-      ctx.lineTo(tx, ty);
-      ctx.lineTo(tx - hs * Math.cos(a + 0.45), ty + hs * Math.sin(a + 0.45));
-      ctx.stroke();
-    }
-    phasor(phi, C.muted, 1.6);
-    phasor(N * phi, C.link, 2);
-    G.dot(dx, dy, 2.2, C.text);
-    G.stroke(C.muted, 2);
-    G.line(18, 186, 32, 186);
-    G.text('one spin: φ', 37, 186, { base: 'middle', size: 11 });
-    G.stroke(C.link, 2);
-    G.line(18, 201, 32, 201);
-    G.text('GHZ, N = 4: Nφ', 37, 201, { base: 'middle', size: 11, color: C.link });
+// Phase dial: one spin turns by phi, an N-spin GHZ state by N phi
+var dx = 66, dy = 128, r = 34;
+G.text('phase', dx, dy - r - 10, { align: 'center', size: 11, italic: true });
+G.stroke(C.rule, 1);
+ctx.beginPath(); ctx.arc(dx, dy, r, 0, TAU); ctx.stroke();
+G.stroke(C.rule, 1, 1, [2, 3]);
+G.line(dx - r, dy, dx + r, dy);
+G.line(dx, dy - r, dx, dy + r);
+function phasor(a, col, w) {
+var tx = dx + (r - 3) * Math.cos(a), ty = dy - (r - 3) * Math.sin(a), hs = 6;
+G.stroke(col, w, fade);
+G.line(dx, dy, tx, ty);
+ctx.beginPath();
+ctx.moveTo(tx - hs * Math.cos(a - 0.45), ty + hs * Math.sin(a - 0.45));
+ctx.lineTo(tx, ty);
+ctx.lineTo(tx - hs * Math.cos(a + 0.45), ty + hs * Math.sin(a + 0.45));
+ctx.stroke();
+}
+phasor(phi, C.muted, 1.6);
+phasor(N * phi, C.link, 2);
+G.dot(dx, dy, 2.2, C.text);
+G.stroke(C.muted, 2);
+G.line(18, 186, 32, 186);
+G.text('one spin: φ', 37, 186, { base: 'middle', size: 11 });
+G.stroke(C.link, 2);
+G.line(18, 201, 32, 201);
+G.text('GHZ, N = 4: Nφ', 37, 201, { base: 'middle', size: 11, color: C.link });
 
-    // Uncertainty vs. number of probes (log-log): SQL 1/sqrt(N), Heisenberg 1/N
-    var L = 180, R = 302, T = 84, B = 172;
-    function X(lg) { return L + (R - L) * lg / 2; }
-    function Y(lg) { return T - (B - T) * lg / 2; }
-    G.stroke(C.rule, 1);
-    ctx.beginPath(); ctx.moveTo(L, T - 6); ctx.lineTo(L, B); ctx.lineTo(R, B); ctx.stroke();
-    G.text('uncertainty Δω', L, T - 14, { size: 11, italic: true });
-    G.text('N', R, B + 15, { align: 'right', size: 11, italic: true });
-    G.text('1', L, B + 15, { align: 'center', size: 10 });
-    G.stroke(C.muted, 1.6);
-    G.line(X(0), Y(0), X(2), Y(-1));
-    G.stroke(C.link, 1.8);
-    G.line(X(0), Y(0), X(2), Y(-2));
-    G.text('SQL 1/√N', X(0.6), Y(-0.3) - 8, { size: 11 });
-    G.text('Heisenberg 1/N', L + 6, B - 6, { size: 11, color: C.link });
-    var u = (t % 3) / 3;
-    G.dot(X(2 * u), Y(-u), 3, C.muted);
-    G.dot(X(2 * u), Y(-2 * u), 3, C.link);
-  });
+// Uncertainty vs. number of probes (log-log): SQL 1/sqrt(N), Heisenberg 1/N
+var L = 180, R = 302, T = 84, B = 172;
+function X(lg) { return L + (R - L) * lg / 2; }
+function Y(lg) { return T - (B - T) * lg / 2; }
+G.stroke(C.rule, 1);
+ctx.beginPath(); ctx.moveTo(L, T - 6); ctx.lineTo(L, B); ctx.lineTo(R, B); ctx.stroke();
+G.text('uncertainty Δω', L, T - 14, { size: 11, italic: true });
+G.text('N', R, B + 15, { align: 'right', size: 11, italic: true });
+G.text('1', L, B + 15, { align: 'center', size: 10 });
+G.stroke(C.muted, 1.6);
+G.line(X(0), Y(0), X(2), Y(-1));
+G.stroke(C.link, 1.8);
+G.line(X(0), Y(0), X(2), Y(-2));
+G.text('SQL 1/√N', X(0.6), Y(-0.3) - 8, { size: 11 });
+G.text('Heisenberg 1/N', L + 6, B - 6, { size: 11, color: C.link });
+var u = (t % 3) / 3;
+G.dot(X(2 * u), Y(-u), 3, C.muted);
+G.dot(X(2 * u), Y(-2 * u), 3, C.link);
+});
 
-  function repaintAll() { figs.forEach(function (f) { f.paint(); }); }
-  onThemeChange = function () { readColors(); repaintAll(); };
-  window.addEventListener('resize', repaintAll);
+function repaintAll() { figs.forEach(function (f) { f.paint(); }); }
+onThemeChange = function () { readColors(); repaintAll(); };
+window.addEventListener('resize', repaintAll);
 })();
 </script>
 </body>
 </html>
+
